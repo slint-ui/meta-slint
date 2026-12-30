@@ -25,3 +25,10 @@ CORE_IMAGE_EXTRA_INSTALL += " \
     liberation-fonts \
 "
 
+# The i.MX93 has no 3D GPU. The launcher picks Skia's software raster through its
+# bbappend. systemd units don't read /etc/environment, so set it here too for an
+# interactive slint-viewer session.
+set_slint_software_backend() {
+    echo 'SLINT_BACKEND=linuxkms-skia-software' >> ${IMAGE_ROOTFS}${sysconfdir}/environment
+}
+ROOTFS_POSTPROCESS_COMMAND:append:mx93-nxp-bsp = " set_slint_software_backend;"

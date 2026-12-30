@@ -235,7 +235,7 @@ jobs:
           PUB=${{ runner.workspace }}/build-${{ inputs.device }}/publish
           mkdir -p "$PUB"
           cd "$ART"
-          if [ "${{ inputs.device }}" = "imx95-evk" ]; then
+          if [ "${{ inputs.device }}" = "imx95-evk" ] || [ "${{ inputs.device }}" = "imx93-evk" ]; then
             # uuu/bmaptool bundle: .wic.zst + .bmap + bootloader + README. -0
             # (store) since the .wic.zst is already compressed.
             zip -j -0 "$PUB/${{ inputs.device }}-demo-image.zip" ./*

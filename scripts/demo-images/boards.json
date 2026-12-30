@@ -35,7 +35,8 @@
       "name": "NXP",
       "flashing": "Flash the `.wic.zst` to an SD card with `bmaptool`, or program the eMMC over USB with [uuu](https://github.com/nxp-imx/mfgtools). The bundle includes the boot binary and a README with the exact steps.",
       "boards": [
-        { "device": "imx95-evk", "name": "i.MX95 EVK (19x19 LPDDR5)", "soc": "i.MX95", "gpu": "Arm Mali" }
+        { "device": "imx95-evk", "name": "i.MX95 EVK (19x19 LPDDR5)", "soc": "i.MX95", "gpu": "Arm Mali" },
+        { "device": "imx93-evk", "name": "i.MX93 EVK (11x11 LPDDR4X)", "soc": "i.MX93", "gpu": "none (software rendering)" }
       ]
     },
     {

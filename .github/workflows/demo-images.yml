@@ -14,6 +14,10 @@ on:
         description: "Build the i.MX95 EVK image"
         type: boolean
         default: false
+      imx93-evk:
+        description: "Build the i.MX93 EVK image (GPU-less / software rendering)"
+        type: boolean
+        default: false
       rpi4:
         description: "Build the Raspberry Pi 4 image"
         type: boolean
@@ -102,6 +106,7 @@ jobs:
           # is safe under set -e (a false test short-circuits without aborting).
           devices=()
           [ "${{ inputs['imx95-evk'] }}" = "true" ] && devices+=('"imx95-evk"')
+          [ "${{ inputs['imx93-evk'] }}" = "true" ] && devices+=('"imx93-evk"')
           [ "${{ inputs.rpi4 }}" = "true" ]              && devices+=('"rpi4"')
           [ "${{ inputs.rpi5 }}" = "true" ]      && devices+=('"rpi5"')
           [ "${{ inputs.stm32mp1 }}" = "true" ]  && devices+=('"stm32mp1"')
