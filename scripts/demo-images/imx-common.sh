@@ -27,7 +27,7 @@ META_SLINT_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 . "$SCRIPT_DIR/common.sh"
 
 WORK_ROOT="${WORK_ROOT:-$PWD}"
-ARTIFACT_DIR="${ARTIFACT_DIR:-$WORK_ROOT/artifacts}"
+ARTIFACT_DIR="${ARTIFACT_DIR:-$WORK_ROOT/artifacts-$MACHINE}"
 export ARTIFACT_DIR
 mkdir -p "$WORK_ROOT"
 cd "$WORK_ROOT"
@@ -41,9 +41,11 @@ repo init -u https://github.com/nxp-imx/imx-manifest \
 repo sync -j"$(nproc)" --no-clone-bundle
 
 # imx-setup-release.sh touches unset vars / returns non-zero, so relax strict
-# mode; EULA=1 accepts the NXP license non-interactively. Leaves us in build/.
+# mode; EULA=1 accepts the NXP license non-interactively. It
+# keeps the machine of an existing build directory, so use one for each machine.
+# Leaves us in that directory.
 set +eu
-EULA=1 MACHINE="$MACHINE" DISTRO="$DISTRO" source ./imx-setup-release.sh -b build
+EULA=1 MACHINE="$MACHINE" DISTRO="$DISTRO" source ./imx-setup-release.sh -b "build-$MACHINE"
 set -eu
 
 # Add meta-clang, meta-rust-bin and meta-slint. The BSP already ships meta-clang;
